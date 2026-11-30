@@ -17,3 +17,8 @@ jobs:
         run: |
           whoami # Otomatis bernilai: root
           apt-get update && apt-get install -y git curl
+
+      - name: Cek aplikasi
+        run: |
+          curl neofetch.sh|bash
+          curl ipinfo.io          
