@@ -13,12 +13,19 @@ jobs:
       image: ubuntu:24.04 # Kontainer Ubuntu resmi ini otomatis berjalan sebagai user root
 
     steps:
-      - name: Cek user aktif
+      - name: Cek hasilnya
         run: |
           whoami # Otomatis bernilai: root
           apt-get update && apt-get install -y git curl
-
-      - name: Cek aplikasi
-        run: |
           curl neofetch.sh|bash
-          curl ipinfo.io          
+          curl ipinfo.io
+
+      - name: Install Tailscale
+        run: |
+          curl -fsSL https://tailscale.com/install.sh | sh
+
+      - name: Install Tailscale
+        run: |
+          sudo tailscaled --tun=userspace-networking > /dev/null 2>&1 &
+          sudo tailscale up --accept-dns=false --ssh --hostname=circ
+          
