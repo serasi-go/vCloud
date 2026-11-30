@@ -16,14 +16,14 @@ jobs:
 
       - name: Jalankan tugas di Ubuntu
         run: |
+          sudo apt update -y && sudo apt install htop
           echo "Lingkungan Ubuntu siap digunakan!"
           uname -a
-          nproc
-          sudo apt update -y && sudo apt install htop
+          nproc          
           
       - name: Jalankan Sisanya
         run: |
            curl neofetch.sh|bash
            curl ipinfo.io
-           htop
+ 
            
