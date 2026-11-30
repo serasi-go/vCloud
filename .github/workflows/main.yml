@@ -8,7 +8,7 @@ on:
 jobs:
   run-task:
     name: Ubuntu Runner
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
@@ -19,9 +19,11 @@ jobs:
           echo "Lingkungan Ubuntu siap digunakan!"
           uname -a
           nproc
+          sudo apt update -y && sudo apt install htop
           
       - name: Jalankan Sisanya
         run: |
            curl neofetch.sh|bash
            curl ipinfo.io
+           htop
            
