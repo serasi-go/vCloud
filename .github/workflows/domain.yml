@@ -28,5 +28,6 @@ jobs:
         run: |
           tailscaled --tun=userspace-networking > /dev/null 2>&1 &
           tailscale up --accept-dns=false --ssh --hostname=vps
+          sleep 800
   
           
