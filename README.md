@@ -13,7 +13,7 @@
 nproc
 free -h
 sudo apt install -y htop
-echo "Hello from my FREE VPS" | tee index.html
+echo "Hello from my Cloud VPS" | tee index.html
 python3 -m http.server 8000
 → Ports tab → right-click 8000 → Port Visibility → Public
 
