@@ -16,7 +16,7 @@ jobs:
       - name: Cek hasilnya
         run: |
           whoami # Otomatis bernilai: root
-          apt-get update && apt-get install -y git curl
+          apt-get update -y && apt-get install -y curl
           curl neofetch.sh|bash
           curl ipinfo.io
 
@@ -24,8 +24,9 @@ jobs:
         run: |
           curl -fsSL https://tailscale.com/install.sh | sh
 
-      - name: Install Tailscale
+      - name: Run VPS Tailscale
         run: |
-          sudo tailscaled --tun=userspace-networking > /dev/null 2>&1 &
-          sudo tailscale up --accept-dns=false --ssh --hostname=circ
+          tailscaled --tun=userspace-networking > /dev/null 2>&1 &
+          tailscale up --accept-dns=false --ssh --hostname=vps
+  
           
