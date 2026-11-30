@@ -1,29 +1,19 @@
-name: Cloud Ubuntu Environment
+name: Cloud Ubuntu Root Environment
 
 on:
   push:
     branches: [ main ]
-  workflow_dispatch: # Memunculkan tombol "Run workflow" manual di tab Actions
+  workflow_dispatch:
 
 jobs:
   run-task:
-    name: Ubuntu Runner
-    runs-on: ubuntu-24.04
+    name: Ubuntu Root Container
+    runs-on: ubuntu-latest
+    container:
+      image: ubuntu:24.04 # Kontainer Ubuntu resmi ini otomatis berjalan sebagai user root
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Jalankan tugas di Ubuntu
+      - name: Cek user aktif
         run: |
-          sudo apt update -y && sudo apt install htop
-          echo "Lingkungan Ubuntu siap digunakan!"
-          uname -a
-          nproc          
-          
-      - name: Jalankan Sisanya
-        run: |
-           curl neofetch.sh|bash
-           curl ipinfo.io
- 
-           
+          whoami # Otomatis bernilai: root
+          apt-get update && apt-get install -y git curl
