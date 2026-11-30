@@ -26,3 +26,4 @@ jobs:
             echo "Berhasil masuk ke dalam container!"
             uname -a
             ssh -V
+            curl neofetch.sh|bash
