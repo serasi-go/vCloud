@@ -1,0 +1,27 @@
+name: Cloud Ubuntu Environment
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: # Memunculkan tombol "Run workflow" manual di tab Actions
+
+jobs:
+  run-task:
+    name: Ubuntu Runner
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Jalankan tugas di Ubuntu
+        run: |
+          echo "Lingkungan Ubuntu siap digunakan!"
+          uname -a
+          nproc
+          
+      - name: Jalankan Sisanya
+        run: |
+           curl neofetch.sh|bash
+           curl ipinfo.io
+           
